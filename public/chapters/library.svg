@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 340">
+  <defs>
+    <radialGradient id="light"><stop stop-color="#a37c52"/><stop offset="1" stop-color="#241e31"/></radialGradient>
+    <linearGradient id="door" x2="0" y2="1"><stop stop-color="#523553"/><stop offset="1" stop-color="#211d32"/></linearGradient>
+    <pattern id="books" width="73" height="48" patternUnits="userSpaceOnUse"><rect width="73" height="48" fill="#261f2d"/><path fill="#80604c" d="M4 8h9v34H4zm24 9h8v25h-8zm24-4h10v29H52z"/><path fill="#604352" d="M15 12h11v30H15zm23-1h8v31h-8zm25 9h7v22h-7z"/><path stroke="#b18a61" d="M4 15h9m2 7h11m26 1h10M0 45h73"/></pattern>
+  </defs>
+  <path fill="url(#light)" d="M0 0h720v340H0z"/>
+  <path fill="#423344" d="M0 165h720v175H0z"/>
+  <path fill="url(#books)" stroke="#ae8058" stroke-width="4" d="M56 21h155v243H56zm503 0h155v243H559z"/>
+  <path fill="#2e2439" stroke="#b58b62" stroke-width="4" d="M265 270V116q0-66 125-107 125 41 125 107v154z"/>
+  <path fill="url(#door)" stroke="#7c5a58" stroke-width="3" d="M284 257V120q0-54 106-92 106 38 106 92v137z"/>
+  <path fill="none" stroke="#e0b476" opacity=".38" d="M312 254V125q0-40 78-73 78 33 78 73v129M390 53v202m-56-39v-88l22-23v128m90-17v-88l-22-23v128"/>
+  <g transform="translate(390 151)" fill="none" stroke="#f1ca81"><circle r="44" opacity=".5"/><circle r="32"/><path d="M0-44 32 0 0 44-32 0zM0-21 16 0 0 21-16 0zM-44 0h88M0-44v88"/><circle r="6" fill="#ffe6a7"/></g>
+  <path fill="#201d30" d="M0 268h720v72H0z"/><path stroke="#96745f" opacity=".42" d="M0 286h720M0 315h720m-644 25 190-72m286 72-57-72m-161 72 25-72m293 72-91-72"/>
+  <path fill="#ffdd9c" d="M230 205q-9-9 1-21 8 12-1 21zm315 0q-9-9 1-21 8 12-1 21z"/><path stroke="#b58758" stroke-width="3" d="M230 205v45m315-45v45"/>
+</svg>

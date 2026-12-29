@@ -23,3 +23,20 @@ CREATE TABLE IF NOT EXISTS inquiry (
   assignee TEXT NOT NULL DEFAULT '',
   created_at TEXT NOT NULL DEFAULT (strftime('%Y-%m-%dT%H:%M:%SZ', 'now'))
 );
+CREATE TABLE IF NOT EXISTS arcadia_rooms (
+  code TEXT PRIMARY KEY,
+  board TEXT NOT NULL,
+  version INTEGER NOT NULL DEFAULT 0
+);
+CREATE TABLE IF NOT EXISTS arcadia_traits (
+  id INTEGER PRIMARY KEY AUTOINCREMENT,
+  definition TEXT
+);
+CREATE TABLE IF NOT EXISTS arcadia_gm_scenes (
+  code TEXT NOT NULL,
+  round INTEGER NOT NULL,
+  attempt INTEGER NOT NULL,
+  status TEXT NOT NULL,
+  narration TEXT,
+  PRIMARY KEY (code, round)
+);

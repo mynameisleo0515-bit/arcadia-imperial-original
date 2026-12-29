@@ -4,6 +4,8 @@ import { inquiryStatus, settings } from "../src/content";
 import { canMove } from "../src/lib/status";
 import { type Bindings, bad, clean, describeError, ownerOnly, rateLimited } from "./lib";
 import { mountSettings } from "./settings";
+import game from './arcadia';
+import traitAdmin from './trait-admin';
 
 const app = new Hono<{ Bindings: Bindings }>().basePath("/api");
 
@@ -14,6 +16,8 @@ app.use("*", async (c, next) => {
 });
 
 app.get("/health", c => c.json({ ok: true }));
+app.route('/arcadia', game);
+app.route('/traits', traitAdmin);
 
 app.get("/admin/summary", ownerOnly, c => c.json({ ok: true }));
 

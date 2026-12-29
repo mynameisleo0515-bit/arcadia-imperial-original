@@ -1,1 +1,1 @@
-{ "data": { "tables": [] }, "secrets": ["ADMIN_TOKEN"] }
+{ "data": { "tables": ["arcadia_traits"] }, "secrets": ["ADMIN_TOKEN", "BAZE_API_KEY"] }

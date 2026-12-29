@@ -1,0 +1,23 @@
+export const stats = ['근력','행운','체력','정신력','민첩','지능','매력'];
+export const roles = ['황위 계승자','복수자','첩자'];
+export const goals = ['황실 원본에 계승 인장을 받아요.','황실 원본의 위조 흔적을 공개해요.','황실 원본을 국경 밖으로 반출해요.'];
+export const scenes = ['입학식 — 봉인된 장서관','가면무도회 — 황금 회랑','월식 — 황실 기록실','새벽 — 아르카디아 성문'];
+export const actions = ['봉인 밀어내기','뜻밖의 단서 찾기','밤샘 잠복하기','심문 견뎌내기','감시망 지나기','기록 해독하기','수문장 설득하기'];
+export const skillCost = 3;
+export const maxHp = 14;
+export const genders = ['남성','여성'] as const;
+export const origins = ['동부','서부','남부','북부','수도'] as const;
+export const startingBackgrounds: readonly string[] = [];
+export const charmIndex = 6;
+// Finding a clue keeps its action slot, but luck never adds to a check total.
+export const actionStat = (choice: number) => choice === 1 ? null : choice === charmIndex ? 3 : choice;
+export type Player = { name: string; bot?:true; identity?: {gender: typeof genders[number]; origin: typeof origins[number]; background: string | null}; stats: number[]; ready: boolean; score?: number; traits: number[]; traitRolls?: number[]; traitCount?: number; rerolledSlot?: number; hp: number; mp: number; level: number; points: number; favor: number };
+export type Mission = {choice:number; description:string; achievement:string};
+export type Board = { code: string; round: number; turn: number; players: Player[]; log: string[]; winners: number[]; me: number; role: number | null; traitChanges?:TraitChange[]; gmEnabled?:boolean; gmScenes?:Partial<Record<number,string>>; gmStatus?:'pending'|'failed'; aiPending?:'turn'|'scene'; story?:StoryState; campaign?:CampaignView; missionRules?:true; mission?:Mission; missionDone?:boolean; achievements?:{seat:number; role:number; text:string}[] };
+export type SceneContext = {round:number;campaign?:unknown};
+export const lastScene = (board:Pick<SceneContext,'campaign'>) => board.campaign ? LONG_LENGTH : 4;
+export const isFinished = (board:SceneContext) => board.round > lastScene(board);
+export const successTarget = (board:SceneContext) => 10 + (board.campaign ? 1 + Math.floor((chapterNumber(board.round)-1)/2) : board.round);
+import { LONG_LENGTH, chapterNumber, type CampaignView } from './campaign/types';
+import type { TraitChange } from './traits';
+import type { StoryState } from './story';

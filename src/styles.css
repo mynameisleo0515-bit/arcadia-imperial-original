@@ -8,8 +8,7 @@
   changes a token in ONE place — usually `--font-display` and the color block — and never
   redefines the scale.
 
-  Type:   two families per template. Body stays Pretendard; `--font-display` is the second
-          family (load it in index.html, see the comment there). `--font-mono` only for code/data.
+  Type:   one rounded face for all game text, including numbers, names and controls.
   Scale:  --step--1 … --step-6 are fluid between 375 px and 1440 px. --display-md / --display-lg
           are the 56→128 px and 72→200 px headline sizes the rebuild brief allows.
   Ground: light tokens by default; `[data-ground="dark"]` on <body>, a <section> or any wrapper
@@ -22,9 +21,10 @@
 
 @theme static {
   /* --- families ------------------------------------------------------------------ */
-  --font-body: "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans KR", system-ui, sans-serif;
+  --font-body: "Jua", "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans KR", system-ui, sans-serif;
   --font-display: var(--font-body);
-  --font-mono: "JetBrains Mono", "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  --font-serif: var(--font-display);
+  --font-mono: var(--font-body);
   --font-sans: var(--font-body);
 
   /* --- fluid type scale (375 → 1440 px, ratio 1.2 → 1.25) ------------------------ */
