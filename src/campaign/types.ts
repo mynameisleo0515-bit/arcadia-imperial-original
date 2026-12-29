@@ -1,0 +1,20 @@
+export const LONG_TITLE = '아르카디아: 인장이 지나간 자리';
+export const CHAPTER_NAMES = ['입학식의 두 인장','사라진 수강 기록','윈터의 겨울 장부','세 마탑의 서명','부와 증기의 도시','하역선 아래의 약속','교단의 네 골목','원본 앞의 세 사람'] as const;
+export const SCENES_PER_CHAPTER = 3;
+export const LONG_LENGTH = CHAPTER_NAMES.length * SCENES_PER_CHAPTER;
+export const SCENE_MINUTES = [25,30] as const;
+export const NOTE_LENGTH = 280;
+export const chapterNumber = (round:number) => Math.ceil(Math.min(round,LONG_LENGTH)/SCENES_PER_CHAPTER);
+export const chapterScene = (round:number) => (Math.min(round,LONG_LENGTH)-1)%SCENES_PER_CHAPTER+1;
+export type Art = 'library'|'hall'|'archive'|'gate'|'academy'|'factory'|'port'|'market';
+export type Cast = {name:string;role:string;direction:string;line:string};
+export type Lead = {id:string;title:string;detail:string};
+export type Option = {choice:number;label:string;method:string;effect:string;locked?:string;bonus?:number};
+export type Offer = {id:number;label:string;effect:string;locked?:string};
+export type Decision = {round:number;title:string;label:string;detail:string;votes:[number,number,number];remarks:Remark[]};
+export type Remark = {seat:number;text:string};
+export type CampaignView = {
+  scene?:{title:string;art:Art;location:string;description:string;objective:string;lore:string;cast:readonly Omit<Cast,'direction'>[];question:string};
+  phase:'investigate'|'council'; options:Option[]; offers:Offer[]; noteLimit:number;
+  voteCount:number; voted:boolean; clues:Lead[]; contacts:string[]; decisions:Decision[]; remarks:Remark[];
+};
